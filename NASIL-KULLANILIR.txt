@@ -1,0 +1,75 @@
+═══════════════════════════════════════════
+   AŞK OTOMASYONU ❤️ — KULLANIM KILAVUZU
+═══════════════════════════════════════════
+
+Bu site tamamen offline çalışır. İnternet gerekmez.
+Sevgiline zip olarak atıp açmasını söyleyebilirsin.
+
+
+📁 KLASÖR YAPISI
+────────────────
+Ask-Otomasyonu/
+  ├── index.html        ← Ana dosya (bunu açar)
+  ├── muzik.mp3         ← (isteğe bağlı) Şarkı dosyan
+  ├── foto1.jpg         ← (isteğe bağlı) Fotoğrafların
+  ├── foto2.jpg
+  └── NASIL-KULLANILIR.txt
+
+
+✏️ KİŞİSELLEŞTİRME (5 dakika)
+──────────────────────────────
+1. index.html dosyasını Not Defteri veya herhangi bir
+   metin editörüyle aç.
+
+2. En üstteki CONFIG bölümünü bul (yaklaşık 350. satır).
+   Şunları değiştir:
+
+   partnerName  → Sevgilinin adı
+   password     → Giriş şifresi (ona söyle veya ipucu bırak)
+   firstDate    → İlk konuşma tarihi (ör: "2024-06-15")
+   photos       → Fotoğraf dosya adları (ör: "foto1.jpg")
+   music        → Müzik dosya adı ve şarkı bilgisi
+   loveMessages → Günlük sevgi mesajları (istediğin kadar ekle)
+   surprise     → Sürpriz butonundaki özel mesajın
+
+3. Kaydet.
+
+
+📸 FOTOĞRAF EKLEME
+──────────────────
+- Fotoğrafları bu klasöre kopyala (jpg veya png)
+- CONFIG içindeki photos dizisine dosya adlarını yaz:
+
+  photos: [
+    "foto1.jpg",
+    "foto2.jpg",
+    "foto3.jpg",
+  ]
+
+
+🎵 MÜZİK EKLEME
+──────────────
+- Bir mp3 dosyasını klasöre koy
+- CONFIG'deki music.file kısmına dosya adını yaz
+- Örnek: file: "muzik.mp3"
+
+
+📦 SEVGİLİNE GÖNDERME
+─────────────────────
+1. Tüm Ask-Otomasyonu klasörünü zip'le
+2. WhatsApp, e-posta veya USB ile gönder
+3. Sevgilin zip'i açıp index.html'e çift tıklasın
+   (veya tarayıcıya sürüklesin)
+
+
+💡 İPUÇLARI
+───────────
+- Şifreyi romantik bir ipucuyla verebilirsin
+  (ör: "İlk buluşmamızda ne dedim?")
+- loveMessages dizisine 365 mesaj eklersen
+  her gün farklı mesaj görür (tarihe göre otomatik)
+- Sürpriz mesajına özel bir plan, mektup veya
+  buluşma daveti yazabilirsin
+
+
+İyi şanslar! 💕

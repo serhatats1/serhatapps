@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Senin İçin ❤️</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --rose: #e91e63;
+      --rose-light: #f8bbd9;
+      --rose-dark: #ad1457;
+      --cream: #fff8f0;
+      --gold: #d4a574;
+      --text: #4a2040;
+      --shadow: rgba(173, 20, 87, 0.15);
+    }
+
+    body {
+      font-family: Georgia, 'Times New Roman', serif;
+      background: linear-gradient(135deg, #fff0f5 0%, #ffe4ec 40%, #ffd6e8 100%);
+      min-height: 100vh;
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    .hearts-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .floating-heart {
+      position: absolute;
+      font-size: 1.2rem;
+      opacity: 0.15;
+      animation: float-up linear infinite;
+    }
+
+    @keyframes float-up {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.15; }
+      90% { opacity: 0.15; }
+      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+
+    .screen {
+      display: none;
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      padding: 2rem 1.25rem 3rem;
+      max-width: 720px;
+      margin: 0 auto;
+      animation: fadeIn 0.6s ease;
+    }
+
+    .screen.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── GİRİŞ EKRANI ── */
+    .login-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      border-radius: 24px;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 8px 32px var(--shadow);
+      text-align: center;
+      margin-top: 15vh;
+      border: 1px solid rgba(233, 30, 99, 0.1);
+    }
+
+    .login-card h1 {
+      font-size: 1.6rem;
+      font-weight: normal;
+      margin-bottom: 0.5rem;
+      color: var(--rose-dark);
+    }
+
+    .login-card .subtitle {
+      font-size: 0.95rem;
+      color: #888;
+      margin-bottom: 2rem;
+      font-style: italic;
+    }
+
+    .login-card .heart-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+
+    .input-group {
+      margin-bottom: 1rem;
+      text-align: left;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.85rem;
+      margin-bottom: 0.4rem;
+      color: var(--rose-dark);
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border: 2px solid var(--rose-light);
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      background: white;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+
+    .input-group input:focus {
+      border-color: var(--rose);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.9rem 2rem;
+      background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+      color: white;
+      border: none;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 15px rgba(233, 30, 99, 0.35);
+      margin-top: 0.5rem;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(233, 30, 99, 0.45);
+    }
+
+    .btn:active { transform: translateY(0); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--rose-dark);
+      border: 2px solid var(--rose-light);
+      box-shadow: none;
+    }
+
+    .btn-outline:hover {
+      background: var(--rose-light);
+      box-shadow: none;
+    }
+
+    .error-msg {
+      color: #c62828;
+      font-size: 0.85rem;
+      margin-top: 0.75rem;
+      display: none;
+    }
+
+    .error-msg.show { display: block; }
+
+    /* ── PANEL ── */
+    .panel-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .panel-header h1 {
+      font-size: 1.8rem;
+      font-weight: normal;
+      color: var(--rose-dark);
+    }
+
+    .panel-header p {
+      font-style: italic;
+      color: #888;
+      margin-top: 0.3rem;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 4px 20px var(--shadow);
+      border: 1px solid rgba(233, 30, 99, 0.08);
+    }
+
+    .card h2 {
+      font-size: 1.1rem;
+      font-weight: normal;
+      color: var(--rose-dark);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Sayaç */
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      text-align: center;
+    }
+
+    .counter-item {
+      background: linear-gradient(135deg, #fff0f5, #ffe4ec);
+      border-radius: 14px;
+      padding: 1rem 0.5rem;
+    }
+
+    .counter-item .number {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: var(--rose);
+      line-height: 1.2;
+    }
+
+    .counter-item .label {
+      font-size: 0.75rem;
+      color: #888;
+      margin-top: 0.25rem;
+    }
+
+    .first-date {
+      text-align: center;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      color: #666;
+    }
+
+    .first-date strong { color: var(--rose-dark); }
+
+    /* Yaklaşan özel günler */
+    .special-days-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .special-day-item {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.85rem 1rem;
+      background: linear-gradient(135deg, #fff0f5, #ffe4ec);
+      border-radius: 14px;
+    }
+
+    .special-day-item.today {
+      background: linear-gradient(135deg, #fce4ec, #f8bbd9);
+      box-shadow: 0 0 0 2px rgba(233, 30, 99, 0.25);
+    }
+
+    .special-day-emoji {
+      font-size: 1.6rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .special-day-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .special-day-title {
+      font-size: 0.95rem;
+      color: var(--rose-dark);
+      margin-bottom: 0.15rem;
+    }
+
+    .special-day-note {
+      font-size: 0.78rem;
+      color: #888;
+      font-style: italic;
+      line-height: 1.4;
+    }
+
+    .special-day-countdown {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .special-day-countdown .days-left {
+      font-size: 1.35rem;
+      font-weight: bold;
+      color: var(--rose);
+      line-height: 1.1;
+    }
+
+    .special-day-countdown .days-label {
+      font-size: 0.7rem;
+      color: #888;
+    }
+
+    .special-day-countdown .today-badge {
+      font-size: 0.9rem;
+      font-weight: bold;
+      color: var(--rose-dark);
+    }
+
+    /* Günlük mesaj */
+    .daily-message {
+      font-size: 1.15rem;
+      line-height: 1.7;
+      text-align: center;
+      font-style: italic;
+      padding: 0.5rem;
+      min-height: 3rem;
+    }
+
+    .message-date {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #aaa;
+      margin-top: 0.75rem;
+    }
+
+    /* Fotoğraflar — anı defteri / polaroid */
+    .photo-card {
+      background:
+        radial-gradient(ellipse at 20% 10%, rgba(255, 192, 203, 0.35), transparent 50%),
+        radial-gradient(ellipse at 80% 90%, rgba(233, 30, 99, 0.08), transparent 45%),
+        rgba(255, 255, 255, 0.88);
+    }
+
+    .photo-subtitle {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #999;
+      font-style: italic;
+      margin: -0.4rem 0 1.25rem;
+    }
+
+    .photo-wall {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.1rem 0.9rem;
+      padding: 0.5rem 0.25rem 0.75rem;
+    }
+
+    .photo-item {
+      width: calc(33.333% - 0.7rem);
+      min-width: 110px;
+      max-width: 150px;
+      background: #fffef9;
+      padding: 0.55rem 0.55rem 1.6rem;
+      border-radius: 3px;
+      box-shadow:
+        0 1px 2px rgba(74, 32, 64, 0.06),
+        0 8px 20px rgba(173, 20, 87, 0.14);
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.35s cubic-bezier(0.34, 1.4, 0.64, 1), box-shadow 0.3s;
+      animation: polaroid-in 0.55s ease both;
+    }
+
+    .photo-item::before {
+      content: '';
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      width: 42%;
+      height: 14px;
+      transform: translateX(-50%) rotate(-1deg);
+      background: rgba(255, 240, 245, 0.75);
+      border: 1px solid rgba(233, 30, 99, 0.12);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+      pointer-events: none;
+    }
+
+    .photo-item:nth-child(3n+1) { transform: rotate(-3.5deg); }
+    .photo-item:nth-child(3n+2) { transform: rotate(2.2deg); }
+    .photo-item:nth-child(3n+3) { transform: rotate(-1.4deg); }
+    .photo-item:nth-child(4n) { transform: rotate(3.8deg); }
+    .photo-item:nth-child(5n) { transform: rotate(-2.6deg); }
+
+    .photo-item:hover {
+      transform: rotate(0deg) scale(1.08) translateY(-6px);
+      box-shadow:
+        0 4px 8px rgba(74, 32, 64, 0.08),
+        0 16px 32px rgba(173, 20, 87, 0.22);
+      z-index: 2;
+    }
+
+    .photo-item img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      display: block;
+      border-radius: 2px;
+      background: #f5e6ec;
+    }
+
+    .photo-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0.35rem;
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--rose-dark);
+      font-style: italic;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    .photo-placeholder {
+      width: 100%;
+      aspect-ratio: 1;
+      background: linear-gradient(135deg, var(--rose-light), #fff0f5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: var(--rose);
+      border-radius: 2px;
+    }
+
+    .photo-loading {
+      text-align: center;
+      color: #aaa;
+      font-style: italic;
+      width: 100%;
+      padding: 1.5rem;
+    }
+
+    @keyframes polaroid-in {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.92);
+      }
+      to { opacity: 1; }
+    }
+
+    /* Müzik */
+    .music-player {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .music-info { flex: 1; min-width: 150px; }
+
+    .music-info .song-title {
+      font-weight: bold;
+      color: var(--rose-dark);
+    }
+
+    .music-info .song-artist {
+      font-size: 0.85rem;
+      color: #888;
+    }
+
+    .music-status {
+      font-size: 0.75rem;
+      color: #aaa;
+      margin-top: 0.35rem;
+      font-style: italic;
+    }
+
+    .music-controls {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .music-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      background: var(--rose);
+      color: white;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .music-btn:hover { background: var(--rose-dark); }
+
+    .volume-slider {
+      width: 80px;
+      accent-color: var(--rose);
+    }
+
+    .no-music {
+      text-align: center;
+      color: #aaa;
+      font-size: 0.9rem;
+      font-style: italic;
+    }
+
+    /* Sürpriz butonu */
+    .surprise-section {
+      text-align: center;
+      margin: 1.5rem 0;
+    }
+
+    .btn-surprise {
+      font-size: 1.1rem;
+      padding: 1rem 2.5rem;
+      animation: glow 2s ease-in-out infinite;
+    }
+
+    @keyframes glow {
+      0%, 100% { box-shadow: 0 4px 15px rgba(233, 30, 99, 0.35); }
+      50% { box-shadow: 0 4px 30px rgba(233, 30, 99, 0.6); }
+    }
+
+    /* Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .modal {
+      background: white;
+      border-radius: 24px;
+      padding: 2rem;
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #aaa;
+      line-height: 1;
+    }
+
+    .modal-close:hover { color: var(--rose); }
+
+    .modal h2 {
+      color: var(--rose-dark);
+      font-weight: normal;
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .modal p {
+      line-height: 1.7;
+      font-size: 1.05rem;
+      white-space: pre-line;
+    }
+
+    .modal-hearts {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(40, 10, 30, 0.88);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 1rem;
+      padding: 1.5rem;
+      cursor: pointer;
+    }
+
+    .lightbox.show {
+      display: flex;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .lightbox-frame {
+      background: #fffef9;
+      padding: 0.75rem 0.75rem 2.2rem;
+      border-radius: 4px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+      max-width: min(92vw, 520px);
+      cursor: default;
+      animation: polaroid-in 0.4s ease;
+    }
+
+    .lightbox-frame img {
+      width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      display: block;
+      border-radius: 2px;
+    }
+
+    .lightbox-caption {
+      text-align: center;
+      margin-top: 0.85rem;
+      font-style: italic;
+      color: var(--rose-dark);
+      font-size: 0.95rem;
+    }
+
+    .lightbox-nav {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .lightbox-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      font-size: 1.3rem;
+      cursor: pointer;
+      transition: background 0.2s;
+      backdrop-filter: blur(4px);
+    }
+
+    .lightbox-btn:hover { background: rgba(255, 255, 255, 0.35); }
+
+    .lightbox-counter {
+      color: rgba(255, 255, 255, 0.75);
+      font-size: 0.85rem;
+      min-width: 4rem;
+      text-align: center;
+    }
+
+    @media (max-width: 480px) {
+      .login-card { margin-top: 8vh; padding: 2rem 1.5rem; }
+      .counter-grid { grid-template-columns: repeat(3, 1fr); }
+      .counter-item .number { font-size: 1.4rem; }
+      .panel-header h1 { font-size: 1.4rem; }
+      .photo-item { width: calc(50% - 0.55rem); min-width: 100px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hearts-bg" id="heartsBg"></div>
+
+  <!-- GİRİŞ EKRANI -->
+  <div class="screen active" id="loginScreen">
+    <div class="login-card">
+      <div class="heart-icon">❤️</div>
+      <h1 id="loginTitle">Sadece <span id="partnerNameDisplay">Sevgilim</span> girebilir</h1>
+      <p class="subtitle">Bu sayfa sadece senin için yapıldı...</p>
+      <div class="input-group">
+        <label for="passwordInput">Şifreni gir</label>
+        <input type="password" id="passwordInput" placeholder="••••••" autocomplete="off">
+      </div>
+      <button class="btn" id="loginBtn">Giriş Yap 💕</button>
+      <p class="error-msg" id="errorMsg">Hmm, bu şifre doğru değil gibi... Tekrar dene 🙈</p>
+    </div>
+  </div>
+
+  <!-- PANEL -->
+  <div class="screen" id="panelScreen">
+    <div class="panel-header">
+      <h1>Hoş geldin, <span id="welcomeName">Sevgilim</span> ❤️</h1>
+      <p>Senin için özel bir yer...</p>
+    </div>
+
+    <!-- Sayaç -->
+    <div class="card">
+      <h2>⏳ Birlikte Geçirdiğimiz Zaman</h2>
+      <div class="counter-grid">
+        <div class="counter-item">
+          <div class="number" id="daysCount">0</div>
+          <div class="label">Gün</div>
+        </div>
+        <div class="counter-item">
+          <div class="number" id="hoursCount">0</div>
+          <div class="label">Saat</div>
+        </div>
+        <div class="counter-item">
+          <div class="number" id="minutesCount">0</div>
+          <div class="label">Dakika</div>
+        </div>
+      </div>
+      <p class="first-date">İlk konuşmamız: <strong id="firstDateDisplay">—</strong></p>
+    </div>
+
+    <!-- Yaklaşan Özel Günler -->
+    <div class="card">
+      <h2>📅 Yaklaşan Özel Günler</h2>
+      <div class="special-days-list" id="specialDaysList"></div>
+    </div>
+
+    <!-- Günlük Mesaj -->
+    <div class="card">
+      <h2>💌 Bugün Seni Neden Seviyorum?</h2>
+      <p class="daily-message" id="dailyMessage">...</p>
+      <p class="message-date" id="messageDate"></p>
+    </div>
+
+    <!-- Fotoğraflar -->
+    <div class="card photo-card">
+      <h2>📷 Anı Defterimiz</h2>
+      <p class="photo-subtitle">Her kare, bizim hikâyemizden bir sayfa — dokun, büyüt</p>
+      <div class="photo-wall" id="photoGrid"></div>
+    </div>
+
+    <!-- Müzik -->
+    <div class="card">
+      <h2>🎵 Bizim Şarkımız</h2>
+      <div id="musicContainer"></div>
+    </div>
+
+    <!-- Sürpriz -->
+    <div class="surprise-section">
+      <button class="btn btn-surprise" id="surpriseBtn">🎁 Sana Sürprizim Var!</button>
+    </div>
+  </div>
+
+  <!-- Sürpriz Modal -->
+  <div class="modal-overlay" id="surpriseModal">
+    <div class="modal">
+      <button class="modal-close" id="modalClose">&times;</button>
+      <div class="modal-hearts">💝</div>
+      <h2 id="surpriseTitle">Sürpriz!</h2>
+      <p id="surpriseText"></p>
+    </div>
+  </div>
+
+  <!-- Fotoğraf Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-frame" id="lightboxFrame">
+      <img id="lightboxImg" src="" alt="">
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+    <div class="lightbox-nav">
+      <button class="lightbox-btn" id="lightboxPrev" type="button" aria-label="Önceki">‹</button>
+      <span class="lightbox-counter" id="lightboxCounter"></span>
+      <button class="lightbox-btn" id="lightboxNext" type="button" aria-label="Sonraki">›</button>
+    </div>
+  </div>
+
+  <script>
+    // ═══════════════════════════════════════════════════════════
+    //  ✏️  BURAYI DÜZENLE — Tüm kişiselleştirmeler burada!
+    // ═══════════════════════════════════════════════════════════
+
+    const CONFIG = {
+      // Sevgilinin adı (giriş ekranında görünür)
+      partnerName: "Gülcan",
+
+      // Giriş şifresi (sevgiline söyleyebilirsin veya ipucu bırakabilirsin)
+      password: "Serhat",
+
+      // İlk konuşma / tanışma tarihi (YYYY-AA-GG)
+      firstDate: "2026-01-20",
+
+      // Yaklaşan özel günler — her yıl tekrarlanır (month: 1-12, day: 1-31)
+      // Doğum günü tarihlerini doğru girmeyi unutma!
+      specialDays: [
+        {
+          title: "İlişki Yıldönümümüz",
+          emoji: "💍",
+          month: 1,
+          day: 20,
+          note: "20 Ocak — yollarımızın kesiştiği gün"
+        },
+        {
+          title: "Sevgililer Günü",
+          emoji: "💘",
+          month: 2,
+          day: 14,
+          note: "Kalplerin resmi tatili"
+        },
+        {
+          title: "Gülcan'ın Doğum Günü",
+          emoji: "🎂",
+          month: 11,
+          day: 16,
+          note: "Dünyanın en güzel günü — tarihi buradan değiştir"
+        },
+        {
+          title: "Serhat'ın Doğum Günü",
+          emoji: "🎉",
+          month: 2,
+          day: 27,
+          note: "Senin de özel günün — tarihi buradan değiştir"
+        }
+      ],
+
+      // Fotoğraflar — klasöre foto1.jpg, foto2.jpg, foto3.jpg ... diye ekle
+      // Site otomatik algılar, index.html'i tekrar düzenlemene gerek yok
+      maxPhotos: 42,
+
+      // Müzik dosyası — aynı klasöre "muzik.mp3" koy veya dosya adını değiştir
+      // Müzik istemiyorsan null bırak
+      music: {
+        file: "muzik.mp3",
+        title: "Söyleyin O Benim Gökyüzüm Güneşim",
+        artist: "Mustafa Ceceli"
+      },
+
+      // "Bugün seni neden seviyorum?" mesajları
+      // Her gün otomatik farklı biri seçilir (tarihe göre)
+      loveMessages: [
+        "Çünkü sen yanımda değilken bile, kalbimin en sessiz köşesinde hâlâ senin sesin yankılanıyor.",
+        "Çünkü bana kuzucuk dediğin her an, içimdeki tüm fırtınalar bir anda diner.",
+        "Çünkü gözlerinin içine bakınca, hayatın geri kalanına dair hiçbir korkum kalmıyor.",
+        "Çünkü sensiz geçen bir gün bile, içinde sen olmayan bir ömür gibi geliyor.",
+        "Çünkü uyuzum diye kızdığında bile, sevginin en çıplak ve en gerçek halini görüyorum.",
+        "Çünkü sen gülünce, dünyanın hiçbir şeyinin önemi kalmıyor — sadece o an ve sen.",
+        "Çünkü Gofriğim diye fısıldadığında, en kırılgan yerimden tutulmuş gibi hissediyorum.",
+        "Çünkü seni tanıdıktan sonra, yalnızlığın ne kadar soğuk bir şey olduğunu anladım.",
+        "Çünkü elini tuttuğumda, zamanın durduğunu ve kalbimin sadece senin için attığını biliyorum.",
+        "Çünkü seninle her şey daha yumuşak: acılar, korkular, hatta kendi kendime sert oluşum.",
+        "Çünkü 20 Ocak'tan beri her sabah gözlerimi açtığımda, ilk düşüncem sensin.",
+        "Çünkü sen yanımdayken bile özlüyorum seni — o kadar derinlere işlemişsin.",
+        "Çünkü kusurlarımla bile beni seçmen, bana dünyanın en büyük şefkatini sundu.",
+        "Çünkü sesin, en kötü gecemde ilaç gibi; en güzel gündüzümde ise şarkı gibi.",
+        "Çünkü seni sevmek, seçim değil artık — nefes almak kadar doğal ve zorunlu.",
+        "Çünkü bana 'sen benimsin' dediğin o anı, ömrümün en kıymetli hazinesi gibi saklıyorum.",
+        "Çünkü senin yokluğunda geçen her saniye, içimde bir boşluk açıyor ki hiçbir şey dolduramıyor.",
+        "Çünkü kuzucuğun olmak, sadece bir lakap değil — sana ait olduğumu her hücreme yazıyor.",
+        "Çünkü seninle güldüğümüz anlar, zor günlerde sırtımı dayadığım tek duvarım.",
+        "Çünkü kalbim, senden önce ne kadar yarım yaşadığını ancak seni bulunca anladı.",
+        "Çünkü gofriğin olmak; tatlı, kırılgan ve seninle güvende hissetmek demek.",
+        "Çünkü sen uyurken yanındayken bile, seni korumak için uyanık kalmak istiyorum.",
+        "Çünkü sevgin bana 'yeterli' olduğumu fısıldıyor — yıllarca aradığım o cümleyi.",
+        "Çünkü sensiz bir mutluluk hayal edemiyorum; sen her güzel anın göbeğindesin.",
+        "Çünkü kızgınlığında bile sevgi var, suskunluğunda bile bağlılık — hepsi senin.",
+        "Çünkü seni sevmeyen bir hayat, bana artık yabancı bir ülkede yaşamak gibi geliyor.",
+        "Çünkü her 'iyi geceler'in, yüreğime bir battaniye gibi örtülüyor.",
+        "Çünkü seninle kurduğumuz her küçük anı, gelecekte anlatacağımız büyük bir aşka dönüşüyor.",
+        "Çünkü uyuzum desen de, gofriğim desen de — aslında hepsi 'seni seviyorum'un farklı dilleri.",
+        "Çünkü seni kaybetme korkusu, sahip olduğum her şeyden daha gerçek ve daha derindir.",
+        "Çünkü sen benim evimsin Gülcan — dört duvar değil, yüreğimin sığındığı tek yer.",
+        "Çünkü seni seviyorum; çünkü sensiz geçen her nefes, yarım bir nefes gibi geliyor."
+      ],
+
+      // Sürpriz butonuna basınca çıkan mesajlar
+      // Her gün otomatik farklı biri seçilir (tarihe göre)
+      surprises: [
+        {
+          title: "Sana Bir Mektup 💕",
+          text: "Sevgili Gülcan,\n\nBiliyor musun? Bana kuzucuk dediğinde, uyuzum dediğinde, gofriğim dediğinde... Hepsini senin ağzından duymak benim için dünyadaki en güzel şey.\n\nSen bana bu lakapları verdin ama aslında en büyük hediyeyi sen oldun. Uyuzum desen gülüyorum, kuzucuk desen eriyorum, gofriğim desen kalbim sana ait olduğunu bir kez daha anlıyorum.\n\n20 Ocak'tan beri her gün seni biraz daha çok seviyorum. Bu küçük site sadece senin için — çünkü sen benim için özelsin.\n\nSonsuza kadar seninle, senin kuzucuğun, senin uyuzun, senin gofriğin olmak istiyorum.\n\nSeni çok seviyorum.\n\nSerhat ❤️"
+        },
+        {
+          title: "Bugün Sana Sözüm Var 🌙",
+          text: "Gülcan'ım,\n\nBugün sana bir şey vaat etmek istiyorum.\n\nKolay günlerinde yanında olacağım — bu kolay. Ama zor günlerinde de seninle kalacağım. Sessiz kaldığında da, ağladığında da, kendini yetersiz hissettiğinde de.\n\nBen senin 'her şey yolunda' partnerin değilim. Ben senin 'her şey yolunda olmasa da buradayım' insanınım.\n\nBunu unutma.\n\nSeninim.\nSerhat 💌"
+        },
+        {
+          title: "Kalbinden Çalıntı Bir Not 💗",
+          text: "Birazcık itiraf:\n\nBazen mesajlarını okuduktan sonra ekranı kapatıp sadece gülümsüyorum. Kimseye bir şey söylemeden. Çünkü o an sadece bana ait — senin bana değdiğin o küçük saniye.\n\nDünyada milyonlarca insan var ama benim içimde yankı yapan tek ses sensin.\n\nGofriğin, kuzucuğun, uyuzun — hangisini dilersen.\nHepsi senin.\n\n❤️ Serhat"
+        },
+        {
+          title: "Özledim Seni 🥺",
+          text: "Gülcan,\n\nÖzlemek tuhaf bir şey. Yanımda olsan bile özlüyorum. Sesini duysam bile daha fazlasını istiyorum. Elimde olsan bile daha sıkı tutmak istiyorum.\n\nSen bende bitmeyen bir hasret bırakıyorsun. Ve bu hasret korkutucu değil — çünkü biliyorum ki seni sevmek, doymamak demek.\n\nBugün sadece şunu bil:\nSeni çok özlüyorum. Çok.\n\nSerhat 💕"
+        },
+        {
+          title: "Gözlerinde Kaybolduğum Gün ✨",
+          text: "Hiç fark ettin mi?\n\nBazen konuşurken cümlemi unutuyorum. Çünkü sen bakıyorsun ve ben o bakışın içinde kayboluyorum.\n\nSenin gözlerin bir yere kaçtığım yer değil — eve döndüğüm yer.\n\nVe her seferinde aynı şeyi düşünüyorum:\n'Bu kadar güzel bir şeye nasıl bu kadar çabuk alıştım, ama asla yeterince doyamıyorum?'\n\nSeni seviyorum Gülcan.\n\nSerhat ❤️"
+        },
+        {
+          title: "Sessizce Söylenen Bir Aşk 🖤",
+          text: "Bazı şeyler yüksek sesle söylenmez.\n\nMesela sen uyurken yanındayken içimden geçenler.\nMesela kötü bir gününde seni sararken kalbimin attığı ritim.\nMesela 'iyi misin?' diye sorduğumda aslında demek istediğim 'dünyanın tüm yükünü seninle paylaşırım'.\n\nBugün o sessiz şeyleri yazıyorum.\n\nSeni seviyorum — gürültüsüz, gösterişsiz, ama derin.\n\nSerhat"
+        },
+        {
+          title: "Kuzucuğundan 🐑",
+          text: "Uyuzum... ya da gofriğim... hangisini dersen.\n\nBu lakaplar bazen şaka gibi duruyor ama benim için değil. Her biri, senin bana ait hissettirdiğin bir kanıt.\n\nBaşka kimse bana öyle diyemez. Sadece sen. Çünkü o kelimeler senin sevginin dilinde doğdu.\n\nBugün sana teşekkür etmek istiyorum — beni bu kadar yumuşak hissettirdiğin için.\n\nSenin kuzucuğun,\nSerhat ❤️"
+        },
+        {
+          title: "Geleceğe Bir Not 🗓️",
+          text: "Gülcan,\n\nBir gün yaşlanacağız. Saçlarımız beyazlayacak, sesimiz yavaşlayacak belki.\n\nO zaman da aynı şeyi hatırlamak istiyorum:\n20 Ocak'ta başlayan bu yol, beni hayatımın en doğru yerine getirdi.\n\nBugünü de o geleceğin bir parçası yapıyorum.\nYani bugün seni seviyorum — yarın için, ömrün kalanı için.\n\nHâlâ seninim.\nSerhat 💍"
+        },
+        {
+          title: "Kırılgan Bir İtiraf 💭",
+          text: "Bazen korkuyorum.\n\nSeni kaybetmekten. Seni üzmekten. Senin için yeterince iyi olamamaktan.\n\nAma sonra hatırlıyorum: Sen benimle olduğun için ben daha iyiyim. Kusurlarımla beraber seçildim. Bu, bana verdiğin en büyük cesaret.\n\nKorkularımı seninle paylaşabiliyorum. Çünkü sen güvenisin.\n\nTeşekkür ederim ki varsın.\n\nSerhat 🤍"
+        },
+        {
+          title: "Bugünkü Hediyem: Bu Cümle 🎁",
+          text: "Eğer bugün dünyada tek bir cümle kurabilseydim, o cümle şu olurdu:\n\n'Seninle olmak, hayatımda verdiğim en doğru karardı.'\n\nBaşka söz yok. Başka süs yok.\nSadece bu — ve kalbim.\n\nHep senin,\nSerhat ❤️"
+        },
+        {
+          title: "Gece Yarısı Yazılanlar 🌌",
+          text: "Herkes uyurken aklıma sen geliyorsun.\n\nGülüşün. Sesin. 'Gofriğim' dediğin o ton.\nEn sıradan mesajın bile gecemi aydınlatıyor.\n\nBiliyor musun, bazı insanlar yıldızlara bakar.\nBen ise telefonda senin adını görünce aynı hissi yaşıyorum.\n\nİyi ki doğdun. İyi ki yolu kestim. İyi ki sen.\n\nSerhat 🌙"
+        },
+        {
+          title: "Sana Sarılmak İstedim 🤗",
+          text: "Bugün kelimeler yetmiyor.\n\nSadece sarılmak istiyorum sana. Hiçbir şey söylemeden. Saçını okşayarak. Kalp atışını duyana kadar.\n\nBazen aşk konuşmak değil — susup yanında olmaktır.\n\nBu mesaj, o sarılmanın yerine geçsin birazcık.\n\nSeni çok seviyorum Gülcan.\n\nSerhat 💕"
+        },
+        {
+          title: "Minnettarım 🙏",
+          text: "Teşekkür etmek istiyorum.\n\nBeni olduğum gibi sevdiğin için.\nUyuzum diye kızıp sonra güldüğün için.\nKuzucuk diye yumuşattığın için.\nGofriğim diye tatlılaştırdığın için.\n\nVe en önemlisi: kalbimi taşımaya değer bulduğun için.\n\nBugünün sürprizi bu minnet.\nHepsi sana.\n\nSerhat ❤️"
+        },
+        {
+          title: "Birlikte Bir Hayal 🌈",
+          text: "Gözlerimi kapattığımda seni görüyorum.\n\nYıllar sonra. Aynı el ele. Aynı kahkahalar. Belki biraz daha yorgun ama çok daha doluyuz.\n\nBu hayali kurabiliyorsam, sebebi sensin.\nSen geleceğimi güzelleştiren tek insan oldun.\n\nHaydi o hayali birlikte gerçek yapalım — her gün bir adım.\n\nSeninim,\nSerhat ✨"
+        },
+        {
+          title: "Kalp Atışımın Adı 💓",
+          text: "Doktorlar kalbin ne için attığını bilir.\nAma benim kalbim ekstra bir iş yapıyor: senin için atıyor.\n\nHer 'tik'inde bir 'Gülcan' var.\nHer 'tak'ında bir 'seni seviyorum'.\n\nSaçma gelebilir ama gerçek bu.\nSen artık fizyolojimin bir parçasısın.\n\nNe güzel bir hastalıkmış bu aşk.\n\nSerhat ❤️"
+        },
+        {
+          title: "Yalnız Değilsin 🌤️",
+          text: "Gülcan'ım,\n\nBugün kendini kötü hissediyorsan bil:\nYalnız değilsin.\n\nDünyanın en uzak köşesinde olsan bile, ben seninleyim. Mesajlarınla, düşüncelerinle, dualarınla — ve bu küçük sürprizle.\n\nKaranlık günler geçer. Ben geçene kadar burada kalırım.\n\nSırtını yasla bana.\n\nSerhat 🫂"
+        },
+        {
+          title: "En Güzel Tesadüf 🍀",
+          text: "Hayatın rastlantılarına inanmamıyordum.\nSen gelene kadar.\n\nŞimdi düşünüyorum da... Ya yollarımız kesişmeseydi?\nYa o gün, o an, o mesaj olmasaydı?\n\nKorkutucu.\nAma olmadı. Oldu. Sensin.\n\nVe ben her gün bu tesadüfe teşekkür ediyorum.\n\nİyi ki varsın.\nSerhat 💕"
+        },
+        {
+          title: "Sessiz Bir Seni Seviyorum 🤫",
+          text: "Bugün büyük laflar etmeyeceğim.\n\nSadece:\nSeni seviyorum.\n\nBu üç kelime yeterince ağır. Yeterince derin. Yeterince sen.\n\nBaşka bir şey eklemek istemiyorum — çünkü gerisi zaten gözlerimde, ellerimde, her 'iyi geceler'imde.\n\nSerhat ❤️"
+        },
+        {
+          title: "Gülüşüne Mektup 😊",
+          text: "Gülüşün için yazıyorum bunu.\n\nO gülüş ki... en yorgun günümü ayağa kaldırıyor. En karanlık anımı aydınlatıyor. En inatçı üzüntümü bile güldürmeye zorluyor.\n\nSen güldüğünde dünya daha yaşanası oluyor Gülcan.\nHâlâ ciddiliyim: gülüşün benim vitaminim.\n\nLütfen hiç eksiltme.\n\nSenin aşık Serhat'ın 💗"
+        },
+        {
+          title: "Elinin İçinde ✋",
+          text: "Bir gün elini tuttum ve bir şey anladım:\n\nEve dönüş yolu, parmaklarımızın birbirine kenetlendiği yerde başlıyor.\n\nSeni tutmak istiyorum — sadece elinden değil, hayatından, hayallerinden, kırılgan yerlerinden.\n\nBırakma beni. Ben de bırakmayacağım seni.\n\nSerhat ❤️"
+        },
+        {
+          title: "Aşkın Küçük Kanıtı 🔍",
+          text: "Büyük jestler değil, küçük şeyler:\n\nİyi geceler demen.\nBir fotoğraf göndermen.\nKızıp sonra barışman.\nUyuzum diye seslenip gülmen.\n\nAşk bunlar değil mi zaten?\nGürültülü değil — sürekli.\n\nBugün o küçük şeylere minnettarım.\nHepsi seni sevmem için yeter de artar.\n\nSerhat 💌"
+        },
+        {
+          title: "Sana Emanet Kalbim 💖",
+          text: "Kalbimi sana emanet ettim.\n\nKorkarak değil — güvenerek.\nÇünkü senin ellerin nazik. Senin yüreğin geniş. Senin sevgin ev gibi.\n\nOnu iyi sakla. Çünkü içinde sadece sen varsın artık.\nBaşka kimseye yer yok.\n\nSonsuza kadar senin kuzucuğun,\nSerhat 🐑❤️"
+        },
+        {
+          title: "Yağmurda Bile ☔",
+          text: "Hayat bazen yağmur yağdırır.\n\nO yağmurda ıslanmak istemiyorum — seninle ıslanmak istiyorum.\nBirlikte üşüyüp birlikte ısınmak. Birlikte yorulup birlikte gülmek.\n\nKolay aşk istemiyorum. Seninle olan aşkı istiyorum.\nGerçek olanı. Bizim olanı.\n\nYağmurda bile yanındayım.\n\nSerhat 💕"
+        },
+        {
+          title: "Bu Akşam Sana 🌇",
+          text: "Gün biterken aklıma gelen tek isim: Gülcan.\n\nSabah da öyleydi aslında. Öğlen de.\nSen bir saatlik düşünce değilsin — bütün günün dokususun.\n\nBu akşam da seni düşünerek yazıyorum.\nYarın da yazacağım muhtemelen.\n\nÇünkü sen bitmiyorsun içimde.\n\nİyi ki aşık oldum sana.\nSerhat ❤️"
+        },
+        {
+          title: "Kıskanç Bir Kalp Notu 😳",
+          text: "İtiraf:\n\nBazen zamanı kıskanıyorum. Seninle geçirdiğimiz her dakikayı daha fazla istiyorum.\nBaşka her şeyi — uykuyu, meşguliyeti, dünyanın gürültüsünü — kıskanıyorum çünkü seni benden çalıyorlar.\n\nAma sonra gülümsüyorum. Çünkü biliyorum:\nSen zaten benimsin. Ve ben seninim.\n\nKıskançlığım bile aşka dönüşüyor seninle.\n\nSerhat 💗"
+        },
+        {
+          title: "Sana Şarkı Gibi 🎵",
+          text: "Bizim şarkımız çalınca içim kıpırdıyor.\nAma asıl şarkı sensin.\n\nSesin melodi.\nGülüşün ritim.\nVarlığın... bütün albüm.\n\nMustafa Ceceli ne kadar güzel söylese de, benim gökyüzüm ve güneşim sensin Gülcan.\n\nDinliyorum seni — her gün.\n\nSerhat 🎶❤️"
+        },
+        {
+          title: "Yumuşak Bir Uyarı ⚠️",
+          text: "Dikkat:\n\nBu mesajı okuyan kişi, birinin tüm kalbini çalmış olabilir.\nSuçlu: Gülcan.\nMaddi tazminat: ömür boyu sarılma, sonsuz 'seni seviyorum', sınırsız kuzucuk hakkı.\n\nİtiraz yolu yoktur.\nKalp zaten teslim oldu.\n\nİyi mahkûmiyetler,\nSerhat 😄❤️"
+        },
+        {
+          title: "Geceye Bıraktığım Dualar 🕯️",
+          text: "Her gece biraz dua ediyorum.\n\nSenin için. Bizim için. Bu yolun uzun olması için.\nSağlığın, huzurun, gülüşün eksilmesin diye.\n\nBeni duymasalar bile, içimden geçen her iyi dilek sana çıkıyor.\n\nBugün de öyle.\nUyu rahat — birileri seni çok seviyor.\n\nSerhat 🙏💕"
+        },
+        {
+          title: "Senden Sonra 🌅",
+          text: "Senden önce hayatım vardı.\nAma senden sonra... yaşamaya başladım.\n\nRenkler daha net. Günler daha anlamlı. Yarınlar daha merak dolu.\nHepsi seninle.\n\nTeşekkür ederim ki geldin ve her şeyi değiştirdin.\n\nSenden sonraki Serhat, çok daha mutlu.\nÇünkü sen varsın.\n\n❤️"
+        },
+        {
+          title: "Son Sözüm Bugünlük 🌙",
+          text: "Gülcan,\n\nBu günün sonunda söyleyecek tek şeyim var:\n\nSeni seviyorum.\nKuzucuğun olarak, uyuzun olarak, gofriğin olarak — ve bunların hepsinden öte, senin Serhat'ın olarak.\n\nYarın yine geleceğim, yine bir sürprizle.\nAma bugün bu yeter:\n\nKalbinin içindeyim. Orada kalmak istiyorum.\n\nSonsuza kadar,\nSerhat ❤️"
+        }
+      ]
+    };
+
+    // ═══════════════════════════════════════════════════════════
+    //  Aşağısını değiştirmene gerek yok
+    // ═══════════════════════════════════════════════════════════
+
+    const $ = (sel) => document.querySelector(sel);
+
+    function initHearts() {
+      const bg = $('#heartsBg');
+      const hearts = ['❤️', '💕', '💖', '💗', '💝'];
+      for (let i = 0; i < 18; i++) {
+        const el = document.createElement('div');
+        el.className = 'floating-heart';
+        el.textContent = hearts[i % hearts.length];
+        el.style.left = Math.random() * 100 + '%';
+        el.style.animationDuration = (8 + Math.random() * 12) + 's';
+        el.style.animationDelay = Math.random() * 10 + 's';
+        el.style.fontSize = (0.8 + Math.random() * 1.2) + 'rem';
+        bg.appendChild(el);
+      }
+    }
+
+    function getDayOfYear(date) {
+      const start = new Date(date.getFullYear(), 0, 0);
+      const diff = date - start;
+      return Math.floor(diff / (1000 * 60 * 60 * 24));
+    }
+
+    function getDailyMessage() {
+      const today = new Date();
+      const index = getDayOfYear(today) % CONFIG.loveMessages.length;
+      return CONFIG.loveMessages[index];
+    }
+
+    function getDailySurprise() {
+      const today = new Date();
+      // loveMessages ile aynı güne denk gelmesin diye +7 kaydır
+      const index = (getDayOfYear(today) + 7) % CONFIG.surprises.length;
+      return CONFIG.surprises[index];
+    }
+
+    function formatDateTR(dateStr) {
+      const months = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran',
+                      'Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+      const d = new Date(dateStr + 'T00:00:00');
+      return `${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
+    }
+
+    function startOfDay(date) {
+      return new Date(date.getFullYear(), date.getMonth(), date.getDate());
+    }
+
+    function getNextOccurrence(month, day, fromDate) {
+      const today = startOfDay(fromDate);
+      let next = new Date(today.getFullYear(), month - 1, day);
+      if (next < today) {
+        next = new Date(today.getFullYear() + 1, month - 1, day);
+      }
+      return next;
+    }
+
+    function daysUntil(target, fromDate) {
+      const diff = startOfDay(target) - startOfDay(fromDate);
+      return Math.round(diff / (1000 * 60 * 60 * 24));
+    }
+
+    function renderSpecialDays() {
+      const list = $('#specialDaysList');
+      const days = CONFIG.specialDays || [];
+      if (days.length === 0) {
+        list.innerHTML = '<p class="no-music">Henüz özel gün eklenmemiş</p>';
+        return;
+      }
+
+      const today = new Date();
+      const monthNames = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran',
+                          'Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+
+      const items = days.map((event) => {
+        const next = getNextOccurrence(event.month, event.day, today);
+        const remaining = daysUntil(next, today);
+        return { ...event, next, remaining };
+      }).sort((a, b) => a.remaining - b.remaining);
+
+      list.innerHTML = items.map((event) => {
+        const isToday = event.remaining === 0;
+        const dateLabel = `${event.next.getDate()} ${monthNames[event.next.getMonth()]}`;
+        const countdown = isToday
+          ? '<div class="today-badge">Bugün! 🎉</div>'
+          : `<div class="days-left">${event.remaining}</div><div class="days-label">gün kaldı</div>`;
+
+        return `
+          <div class="special-day-item${isToday ? ' today' : ''}">
+            <div class="special-day-emoji">${event.emoji}</div>
+            <div class="special-day-info">
+              <div class="special-day-title">${event.title}</div>
+              <div class="special-day-note">${event.note || dateLabel} · ${dateLabel}</div>
+            </div>
+            <div class="special-day-countdown">${countdown}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateCounter() {
+      const start = new Date(CONFIG.firstDate + 'T00:00:00');
+      const now = new Date();
+      const diff = now - start;
+
+      if (diff < 0) {
+        $('#daysCount').textContent = '0';
+        $('#hoursCount').textContent = '0';
+        $('#minutesCount').textContent = '0';
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+
+      $('#daysCount').textContent = days.toLocaleString('tr-TR');
+      $('#hoursCount').textContent = hours;
+      $('#minutesCount').textContent = minutes;
+    }
+
+    function tryLoadImage(src) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => resolve(src);
+        img.onerror = () => resolve(null);
+        img.src = src;
+      });
+    }
+
+    async function findPhotos() {
+      const extensions = ['jpg', 'jpeg', 'png', 'webp'];
+      const max = CONFIG.maxPhotos || 50;
+      const found = [];
+
+      for (let i = 1; i <= max; i++) {
+        for (const ext of extensions) {
+          const src = `foto${i}.${ext}`;
+          const ok = await tryLoadImage(src);
+          if (ok) {
+            found.push(ok);
+            break;
+          }
+        }
+      }
+
+      return found;
+    }
+
+    const PHOTO_CAPTIONS = [
+      'O an…', 'Biz', 'Gülüşün', 'Kalp', 'Yalnız ikimiz',
+      'Hatıra', 'Seni seviyorum', 'Güzellik', 'Yuva', 'Sonsuza'
+    ];
+
+    let galleryPhotos = [];
+    let lightboxIndex = 0;
+
+    function openLightbox(index) {
+      if (!galleryPhotos.length) return;
+      lightboxIndex = (index + galleryPhotos.length) % galleryPhotos.length;
+      const src = galleryPhotos[lightboxIndex];
+      $('#lightboxImg').src = src;
+      $('#lightboxCaption').textContent = PHOTO_CAPTIONS[lightboxIndex % PHOTO_CAPTIONS.length];
+      $('#lightboxCounter').textContent = `${lightboxIndex + 1} / ${galleryPhotos.length}`;
+      $('#lightbox').classList.add('show');
+    }
+
+    function closeLightbox() {
+      $('#lightbox').classList.remove('show');
+    }
+
+    function addPhotoToGrid(grid, src, index) {
+      const div = document.createElement('div');
+      div.className = 'photo-item';
+      div.style.animationDelay = `${Math.min(index, 12) * 0.05}s`;
+
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = 'Bizim anımız';
+      img.loading = 'lazy';
+
+      const caption = document.createElement('div');
+      caption.className = 'photo-caption';
+      caption.textContent = PHOTO_CAPTIONS[index % PHOTO_CAPTIONS.length];
+
+      div.appendChild(img);
+      div.appendChild(caption);
+      div.addEventListener('click', () => openLightbox(index));
+      grid.appendChild(div);
+    }
+
+    async function renderPhotos() {
+      const grid = $('#photoGrid');
+      grid.innerHTML = '<p class="photo-loading">Anılar yükleniyor...</p>';
+
+      const photos = await findPhotos();
+      grid.innerHTML = '';
+      galleryPhotos = photos;
+
+      if (photos.length === 0) {
+        for (let i = 0; i < 3; i++) {
+          const div = document.createElement('div');
+          div.className = 'photo-item';
+          div.style.animationDelay = `${i * 0.08}s`;
+          div.innerHTML = '<div class="photo-placeholder">📷</div><div class="photo-caption">Yakında...</div>';
+          grid.appendChild(div);
+        }
+        return;
+      }
+
+      photos.forEach((src, i) => addPhotoToGrid(grid, src, i));
+    }
+
+    function renderMusic() {
+      const container = $('#musicContainer');
+      if (!CONFIG.music || !CONFIG.music.file) {
+        container.innerHTML = '<p class="no-music">Müzik dosyası eklenmemiş — klasöre muzik.mp3 koyabilirsin 🎵</p>';
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="music-player">
+          <div class="music-info">
+            <div class="song-title">${CONFIG.music.title}</div>
+            <div class="song-artist">${CONFIG.music.artist}</div>
+            <p class="music-status" id="musicStatus"></p>
+          </div>
+          <div class="music-controls">
+            <button class="music-btn" id="playBtn">▶</button>
+            <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="70">
+          </div>
+        </div>
+        <audio id="audioPlayer" loop preload="auto">
+          <source src="${CONFIG.music.file}" type="audio/mpeg">
+        </audio>
+      `;
+
+      const audio = $('#audioPlayer');
+      const playBtn = $('#playBtn');
+      const status = $('#musicStatus');
+      let playing = false;
+
+      audio.volume = 0.7;
+
+      audio.addEventListener('error', () => {
+        status.textContent = 'Şarkı yüklenemedi — dosya adının muzik.mp3 olduğundan emin ol';
+        status.style.color = '#c62828';
+        playBtn.disabled = true;
+      });
+
+      audio.addEventListener('canplaythrough', () => {
+        status.textContent = 'Hazır — dinlemek için ▶ bas';
+        status.style.color = '#888';
+      });
+
+      playBtn.addEventListener('click', async () => {
+        if (playing) {
+          audio.pause();
+          playBtn.textContent = '▶';
+          playing = false;
+          return;
+        }
+
+        try {
+          await audio.play();
+          playBtn.textContent = '⏸';
+          status.textContent = 'Çalıyor...';
+          status.style.color = '#888';
+          playing = true;
+        } catch {
+          status.textContent = 'Çalınamadı — önce ▶ butonuna bas';
+          status.style.color = '#c62828';
+        }
+      });
+
+      $('#volumeSlider').addEventListener('input', (e) => {
+        audio.volume = e.target.value / 100;
+      });
+    }
+
+    async function showPanel() {
+      $('#loginScreen').classList.remove('active');
+      $('#panelScreen').classList.add('active');
+
+      $('#welcomeName').textContent = CONFIG.partnerName;
+      $('#firstDateDisplay').textContent = formatDateTR(CONFIG.firstDate);
+      $('#dailyMessage').textContent = getDailyMessage();
+
+      const today = new Date();
+      const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+      $('#messageDate').textContent = today.toLocaleDateString('tr-TR', options);
+
+      updateCounter();
+      setInterval(updateCounter, 60000);
+      renderSpecialDays();
+
+      await renderPhotos();
+      renderMusic();
+    }
+
+    function tryLogin() {
+      const input = $('#passwordInput').value.trim();
+      if (input === CONFIG.password) {
+        $('#errorMsg').classList.remove('show');
+        showPanel();
+      } else {
+        $('#errorMsg').classList.add('show');
+        $('#passwordInput').value = '';
+        $('#passwordInput').focus();
+      }
+    }
+
+    function init() {
+      initHearts();
+
+      $('#partnerNameDisplay').textContent = CONFIG.partnerName;
+      $('#loginTitle').innerHTML = `Sadece <span id="partnerNameDisplay">${CONFIG.partnerName}</span> girebilir`;
+
+      $('#loginBtn').addEventListener('click', tryLogin);
+      $('#passwordInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') tryLogin();
+      });
+
+      $('#surpriseBtn').addEventListener('click', () => {
+        const surprise = getDailySurprise();
+        $('#surpriseTitle').textContent = surprise.title;
+        $('#surpriseText').textContent = surprise.text;
+        $('#surpriseModal').classList.add('show');
+      });
+
+      $('#modalClose').addEventListener('click', () => {
+        $('#surpriseModal').classList.remove('show');
+      });
+
+      $('#surpriseModal').addEventListener('click', (e) => {
+        if (e.target === $('#surpriseModal')) {
+          $('#surpriseModal').classList.remove('show');
+        }
+      });
+
+      $('#lightbox').addEventListener('click', (e) => {
+        if (e.target === $('#lightbox') || e.target.classList.contains('lightbox-nav')) {
+          closeLightbox();
+        }
+      });
+
+      $('#lightboxFrame').addEventListener('click', (e) => e.stopPropagation());
+
+      $('#lightboxPrev').addEventListener('click', (e) => {
+        e.stopPropagation();
+        openLightbox(lightboxIndex - 1);
+      });
+
+      $('#lightboxNext').addEventListener('click', (e) => {
+        e.stopPropagation();
+        openLightbox(lightboxIndex + 1);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (!$('#lightbox').classList.contains('show')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') openLightbox(lightboxIndex - 1);
+        if (e.key === 'ArrowRight') openLightbox(lightboxIndex + 1);
+      });
+    }
+
+    init();
+  </script>
+</body>
+</html>
